@@ -272,6 +272,147 @@ nav button.active{background:linear-gradient(100deg,#e7a9ce2e,#d6a4d811);border-
 .announcement-toolbar{display:flex;justify-content:space-between;align-items:center;gap:12px;flex-wrap:wrap}
 @media(max-width:650px){.announcement-form{grid-template-columns:1fr}.announcement-form .wide,.announcement-form .form-actions{grid-column:auto}.announcement-item{grid-template-columns:1fr}.announcement-delete{justify-self:start}}
 
+
+/* --- Announcements navigation + refined communication workspace --- */
+nav#nav .announcements-nav{
+ position:relative;
+ overflow:hidden;
+ margin-top:5px;
+ color:#fff4fa;
+ border-color:#d79cbd55;
+ background:linear-gradient(105deg,#a85f8b30,#76558a20);
+ box-shadow:inset 3px 0 #e5a9ce,0 8px 24px #180f1d22;
+}
+nav#nav .announcements-nav .ico{color:#ffd0e8;font-size:17px}
+nav#nav .announcements-nav:hover,
+nav#nav .announcements-nav.active{
+ background:linear-gradient(105deg,#bd78a34a,#88659c38);
+ border-color:#e5b0d188;
+ color:#fff;
+}
+.nav-pill{
+ margin-left:auto;
+ border:1px solid #e6a9cb66;
+ border-radius:20px;
+ padding:3px 7px;
+ color:#ffd8ec;
+ background:#a65f8833;
+ font-size:8px;
+ font-weight:900;
+ letter-spacing:1px;
+}
+.announcements-hero{
+ position:relative;
+ isolation:isolate;
+ overflow:hidden;
+ display:flex;
+ align-items:center;
+ gap:18px;
+ min-height:145px;
+ margin:0 0 18px;
+ padding:25px 27px;
+ border:1px solid #c98db455;
+ border-radius:20px;
+ background:
+  radial-gradient(circle at 88% 18%,#e8a8ce35,transparent 28%),
+  radial-gradient(circle at 70% 120%,#9b79b633,transparent 40%),
+  linear-gradient(115deg,#50364d,#302538 75%);
+ box-shadow:0 16px 38px #170d1c44,inset 0 1px #ffffff13;
+}
+.announcements-hero-mark{
+ flex:0 0 54px;
+ width:54px;height:54px;
+ display:grid;place-items:center;
+ border:1px solid #f2c5df66;
+ border-radius:17px;
+ color:#ffe0ef;
+ background:linear-gradient(145deg,#e7a9cb44,#a879b444);
+ box-shadow:0 8px 24px #160d1d55,inset 0 1px #fff4;
+ font-size:27px;
+}
+.announcements-hero > div:nth-child(2){position:relative;z-index:1;max-width:680px}
+.announcements-eyebrow{
+ margin-bottom:7px;
+ color:#f0b9d6;
+ font-size:9px;
+ font-weight:900;
+ letter-spacing:2px;
+}
+.announcements-hero h3{
+ margin:0 0 6px;
+ color:#fff3f8;
+ font-size:clamp(18px,2.2vw,24px);
+ letter-spacing:-.6px;
+}
+.announcements-hero p{
+ max-width:620px;
+ margin:0;
+ color:#ddc4d5;
+ font-size:12px;
+ line-height:1.65;
+}
+.announcements-hero-orb{
+ position:absolute;
+ z-index:-1;
+ width:190px;height:190px;
+ right:4%;top:-75px;
+ border:1px solid #f4c7df26;
+ border-radius:50%;
+ box-shadow:0 0 0 24px #f4c7df0b,0 0 0 49px #f4c7df08;
+}
+#page-announcements .panel{
+ border-color:#a8789866;
+ background:linear-gradient(145deg,#493448f2,#302537f2);
+}
+#page-announcements .announcement-toolbar h3{font-size:16px;letter-spacing:-.25px}
+#page-announcements .announcement-toolbar .zero-tag{
+ border-color:#d49cbd77;
+ color:#f5d4e6;
+ background:#a65f8830;
+}
+#page-announcements .announcement-form input,
+#page-announcements .announcement-form textarea,
+#page-announcements .announcement-form select{
+ transition:border-color .2s,box-shadow .2s,background .2s;
+}
+#page-announcements .announcement-form input:hover,
+#page-announcements .announcement-form textarea:hover,
+#page-announcements .announcement-form select:hover{border-color:#bd8eae}
+#page-announcements .btn:not(:disabled){transition:transform .18s,filter .18s,box-shadow .18s}
+#page-announcements .btn:not(:disabled):hover{transform:translateY(-1px);filter:brightness(1.08);box-shadow:0 8px 20px #160d1d44}
+#page-announcements .btn:disabled{opacity:.65;cursor:wait}
+#page-announcements .section-head{margin-top:26px}
+#page-announcements .announcement-item{
+ border-color:#b27b9a77;
+ background:linear-gradient(125deg,#593c55d9,#33283bdd);
+ box-shadow:0 8px 22px #180f1d2b;
+}
+#page-announcements .announcement-item:hover{
+ border-color:#e2a9c9;
+ box-shadow:0 12px 28px #180f1d55;
+}
+#page-announcements .announcement-type{
+ border-color:#d59abb88;
+ background:#a65f8838;
+ color:#ffe2f0;
+}
+#page-announcements .announcement-delete{
+ border-color:#d68e9d77;
+ background:#9b536333;
+}
+nav button:focus-visible,.btn:focus-visible,
+#page-announcements input:focus-visible,
+#page-announcements textarea:focus-visible,
+#page-announcements select:focus-visible{
+ outline:2px solid #f3c1dd;
+ outline-offset:3px;
+}
+@media(max-width:700px){
+ .announcements-hero{align-items:flex-start;padding:19px;gap:13px}
+ .announcements-hero-mark{width:43px;height:43px;flex-basis:43px;border-radius:14px}
+ .nav-pill{display:none}
+}
+
 </style>
 </head>
 <body>
@@ -293,6 +434,7 @@ nav button.active{background:linear-gradient(100deg,#e7a9ce2e,#d6a4d811);border-
    <button data-page="versions"><span class="ico">◇</span>Versiones</button>
    <button data-page="errors"><span class="ico">△</span>Errores</button>
    <button data-page="licenses"><span class="ico">▤</span>Licencias</button>
+   <button type="button" data-page="announcements" class="announcements-nav" aria-label="Abrir anuncios"><span class="ico">✉</span><span class="nav-text">Anuncios</span><span class="nav-pill">COMMS</span></button>
   </nav>
   <div class="nav-label">Sistema</div><nav><button data-page="settings"><span class="ico">⚙</span>Ajustes</button></nav>
   <div class="side-bottom"><span class="online-dot"></span><b>Todo tranquilo por aquí</b><br>FVREVER · ACCESO PRIVADO</div>
@@ -346,6 +488,15 @@ nav button.active{background:linear-gradient(100deg,#e7a9ce2e,#d6a4d811);border-
   <section class="page" id="page-errors"><div class="panel"><h3>Errores y cierres</h3><p class="hint">Diagnósticos compartidos voluntariamente</p><div class="empty"><div><b>No hay un registro de errores conectado</b>La telemetría actual no envía informes de fallos.</div></div></div></section>
   <section class="page" id="page-licenses"><div class="cards"><div class="card metric-blue"><div class="metric-top">Licencias totales</div><div class="metric">0</div></div><div class="card metric-green"><div class="metric-top">Activas</div><div class="metric">0</div></div><div class="card metric-orange"><div class="metric-top">Revocadas</div><div class="metric">0</div></div><div class="card metric-purple"><div class="metric-top">Activaciones</div><div class="metric">0</div></div></div><div class="panel" style="margin-top:15px"><h3>Administración de licencias</h3><div class="empty"><div><b>Todavía no hay licencias</b>Administración de licencias requires a dedicated secure backend.</div></div></div></section>
    <section class="page" id="page-announcements">
+    <div class="announcements-hero">
+     <div class="announcements-hero-mark" aria-hidden="true">✦</div>
+     <div>
+      <div class="announcements-eyebrow">FVREVER · COMUNICACIÓN</div>
+      <h3>Un mensaje para toda la comunidad.</h3>
+      <p>Publica novedades, avisos y actualizaciones. Los launchers recibirán los anuncios la próxima vez que se conecten.</p>
+     </div>
+     <div class="announcements-hero-orb" aria-hidden="true"></div>
+    </div>
     <div class="panel">
      <div class="announcement-toolbar"><div><h3>Publicar un anuncio</h3><p class="hint">Los anuncios aparecerán en la Bandeja de entrada de FVREVER Client. Los usuarios que estén desconectados los recibirán al abrir el launcher.</p></div><span class="zero-tag">COMUNICACIÓN</span></div>
      <form id="announcementForm" class="announcement-form">
