@@ -252,6 +252,26 @@ nav button.active{background:linear-gradient(100deg,#e7a9ce2e,#d6a4d811);border-
 .online-version-count{font-size:19px;font-weight:800;color:#a8e6c1;font-variant-numeric:tabular-nums}
 @keyframes onlinePulse{0%,100%{opacity:1;transform:scale(1)}50%{opacity:.45;transform:scale(.82)}}
 
+
+/* Announcements management */
+.announcement-form{display:grid;grid-template-columns:1fr 190px;gap:13px;align-items:end}
+.announcement-form .field{min-width:0}
+.announcement-form label{color:#e8c9db;font-size:11px;font-weight:750;margin:0 0 7px}
+.announcement-form input,.announcement-form textarea,.announcement-form select{width:100%;background:#241b2a;border:1px solid #805d78;color:#fff2f7;border-radius:11px;padding:12px;outline:none}
+.announcement-form textarea{min-height:145px;resize:vertical;line-height:1.55}
+.announcement-form input:focus,.announcement-form textarea:focus,.announcement-form select:focus{border-color:#f0b9d2;box-shadow:0 0 0 3px #f0b9d222}
+.announcement-form .wide{grid-column:1/-1}
+.announcement-form .form-actions{display:flex;justify-content:flex-end;gap:9px;align-items:center;grid-column:1/-1}
+.announcement-list{display:grid;gap:12px;margin-top:16px}
+.announcement-item{border:1px solid #805d78;background:linear-gradient(145deg,#493449aa,#2b2434dd);border-radius:15px;padding:16px;display:grid;grid-template-columns:minmax(0,1fr) auto;gap:15px;align-items:start;animation:rise .25s ease both}
+.announcement-item h4{margin:8px 0 5px;font-size:14px;color:#fff2f7;overflow-wrap:anywhere}
+.announcement-item p{margin:0;color:#d9c2d1;font-size:12px;white-space:pre-wrap;overflow-wrap:anywhere}
+.announcement-meta{display:flex;align-items:center;gap:8px;flex-wrap:wrap;color:#b99eb2;font-size:10px}
+.announcement-type{border:1px solid #a87598;background:#593d56;color:#f8dce9;border-radius:20px;padding:3px 8px;font-weight:800;text-transform:uppercase;letter-spacing:.5px}
+.announcement-delete{white-space:nowrap;align-self:center}
+.announcement-toolbar{display:flex;justify-content:space-between;align-items:center;gap:12px;flex-wrap:wrap}
+@media(max-width:650px){.announcement-form{grid-template-columns:1fr}.announcement-form .wide,.announcement-form .form-actions{grid-column:auto}.announcement-item{grid-template-columns:1fr}.announcement-delete{justify-self:start}}
+
 </style>
 </head>
 <body>
@@ -325,6 +345,19 @@ nav button.active{background:linear-gradient(100deg,#e7a9ce2e,#d6a4d811);border-
   <section class="page" id="page-versions"><div class="panel"><h3>Versiones del launcher</h3><p class="hint">Distribución de instalaciones registradas</p><div id="versionList" class="bar-list"></div></div></section>
   <section class="page" id="page-errors"><div class="panel"><h3>Errores y cierres</h3><p class="hint">Diagnósticos compartidos voluntariamente</p><div class="empty"><div><b>No hay un registro de errores conectado</b>La telemetría actual no envía informes de fallos.</div></div></div></section>
   <section class="page" id="page-licenses"><div class="cards"><div class="card metric-blue"><div class="metric-top">Licencias totales</div><div class="metric">0</div></div><div class="card metric-green"><div class="metric-top">Activas</div><div class="metric">0</div></div><div class="card metric-orange"><div class="metric-top">Revocadas</div><div class="metric">0</div></div><div class="card metric-purple"><div class="metric-top">Activaciones</div><div class="metric">0</div></div></div><div class="panel" style="margin-top:15px"><h3>Administración de licencias</h3><div class="empty"><div><b>Todavía no hay licencias</b>Administración de licencias requires a dedicated secure backend.</div></div></div></section>
+   <section class="page" id="page-announcements">
+    <div class="panel">
+     <div class="announcement-toolbar"><div><h3>Publicar un anuncio</h3><p class="hint">Los anuncios aparecerán en la Bandeja de entrada de FVREVER Client. Los usuarios que estén desconectados los recibirán al abrir el launcher.</p></div><span class="zero-tag">COMUNICACIÓN</span></div>
+     <form id="announcementForm" class="announcement-form">
+      <div class="field"><label for="announcementTitle">Título</label><input id="announcementTitle" maxlength="120" placeholder="Ej. Nueva actualización disponible" required></div>
+      <div class="field"><label for="announcementType">Tipo de anuncio</label><select id="announcementType"><option value="info">Información</option><option value="update">Actualización</option><option value="warning">Aviso importante</option><option value="maintenance">Mantenimiento</option></select></div>
+      <div class="field wide"><label for="announcementMessage">Mensaje</label><textarea id="announcementMessage" maxlength="5000" placeholder="Escribe aquí el contenido del anuncio…" required></textarea></div>
+      <div class="form-actions"><span class="hint" id="announcementFormStatus" style="margin:0 auto 0 0">Máximo 120 caracteres en el título y 5000 en el mensaje.</span><button class="btn" id="publishAnnouncementBtn" type="submit">✦ Publicar anuncio</button></div>
+     </form>
+    </div>
+    <div class="section-head"><div><h3>Anuncios publicados</h3><p>Los anuncios eliminados desaparecerán también de las bandejas de entrada de los launchers.</p></div><button class="btn secondary" id="refreshAnnouncementsBtn" type="button">↻ Actualizar</button></div>
+    <div class="panel"><div id="announcementList" class="announcement-list"><div class="empty">Cargando anuncios…</div></div></div>
+   </section>
   <section class="page" id="page-settings"><div class="settings-grid">
    <div class="panel"><h3>Seguridad</h3><p class="hint">Acceso al panel</p><div class="setting-row"><div><strong>Cambiar contraseña</strong><p>La contraseña se configura desde las variables de entorno de Vercel.</p></div><span class="zero-tag">VERCEL ENV</span></div><div class="setting-row"><div><strong>Sesión</strong><p>Cerrar esta sesión del navegador.</p></div><button class="btn secondary" id="settingsLogout">Salir</button></div></div>
    <div class="panel"><h3>Telemetría</h3><p class="hint">Estado de conexión</p><div class="setting-row"><div><strong>Actividad API</strong><p id="apiDescription">Comprobando conexión…</p></div><span class="zero-tag" id="apiStatus">COMPROBANDO</span></div><div class="setting-row"><div><strong>Datos permanentes</strong><p>ID anónimo de instalación, país aproximado y versión del launcher.</p></div><span class="zero-tag">ACTIVO</span></div></div>
@@ -368,8 +401,8 @@ function logout(){
 }
 $("loginForm").addEventListener("submit",async e=>{e.preventDefault();const btn=e.submitter;btn.disabled=true;btn.textContent="Verificando…";try{await api("/api/auth",{method:"POST",body:JSON.stringify({password:$("loginPassword").value})});enterApp()}catch(err){$("loginError").textContent=err.message}finally{btn.disabled=false;btn.textContent="Entrar al refugio"}});
 $("logoutBtn").addEventListener("click",logout);$("settingsLogout").addEventListener("click",logout);
-const pageNames={overview:"Resumen",analytics:"Actividad",installations:"Instalaciones",countries:"Países",versions:"Versiones",errors:"Errores",licenses:"Licencias",settings:"Ajustes"};
-document.querySelectorAll("[data-page]").forEach(btn=>btn.addEventListener("click",()=>{document.querySelectorAll("[data-page]").forEach(b=>b.classList.toggle("active",b===btn));document.querySelectorAll(".page").forEach(p=>p.classList.toggle("active",p.id==="page-"+btn.dataset.page));$("pageTitle").textContent=pageNames[btn.dataset.page];$("crumb").textContent=pageNames[btn.dataset.page]}));
+const pageNames={overview:"Resumen",analytics:"Actividad",installations:"Instalaciones",countries:"Países",versions:"Versiones",errors:"Errores",licenses:"Licencias",announcements:"Anuncios",settings:"Ajustes"};
+document.querySelectorAll("[data-page]").forEach(btn=>btn.addEventListener("click",()=>{document.querySelectorAll("[data-page]").forEach(b=>b.classList.toggle("active",b===btn));document.querySelectorAll(".page").forEach(p=>p.classList.toggle("active",p.id==="page-"+btn.dataset.page));$("pageTitle").textContent=pageNames[btn.dataset.page];$("crumb").textContent=pageNames[btn.dataset.page];if(btn.dataset.page==="announcements")loadAnnouncements()}));
 function esc(s){return String(s??"").replace(/[&<>"']/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c]))}
 function fmt(s){if(!s)return"—";try{return new Date(s).toLocaleString("es")}catch{return s}}
 const countryNames={SV:"El Salvador",US:"Estados Unidos",MX:"México",GT:"Guatemala",HN:"Honduras",NI:"Nicaragua",CR:"Costa Rica",PA:"Panamá",BZ:"Belice",CA:"Canadá",BR:"Brasil",AR:"Argentina",CL:"Chile",CO:"Colombia",PE:"Perú",EC:"Ecuador",VE:"Venezuela",ES:"España",FR:"Francia",DE:"Alemania",IT:"Italia",GB:"Reino Unido",PT:"Portugal",RU:"Rusia",JP:"Japón",KR:"Corea del Sur",CN:"China",IN:"India",AU:"Australia",NL:"Países Bajos",SE:"Suecia",NO:"Noruega",PL:"Polonia",TR:"Turquía",UA:"Ucrania"};
@@ -409,6 +442,53 @@ renderCountries(d.countries||{});renderVersions(d.versions||{});
 }catch(err){console.error(err);$("apiDescription").textContent=err.message;$("apiStatus").textContent="OFFLINE";$("apiStatus").style.color="#ff9ca7";$("apiStatus").style.borderColor="#75404b";$("apiStatus").style.background="#3a1d2a";$("apiStatus").style.color="#ff9ca7";$("m-installations").textContent="—";$("m-active").textContent="—";$("m-launches").textContent="—";$("m-online").textContent="—";$("onlineVersions").innerHTML='<div class="empty">No se pudo actualizar la presencia.</div>'}
  finally{dashboardLoading=false}
 }
+
+let announcementsLoading=false;
+async function loadAnnouncements(){
+ if(announcementsLoading||!$("app")||$("app").classList.contains("hidden"))return;
+ announcementsLoading=true;
+ const root=$("announcementList");
+ if(root)root.innerHTML='<div class="empty">Cargando anuncios…</div>';
+ try{
+  const data=await api("/api/announcements");
+  const items=Array.isArray(data.announcements)?data.announcements:[];
+  if(!items.length){root.innerHTML='<div class="empty"><div><b>Aún no hay anuncios publicados</b>Cuando publiques uno, aparecerá aquí y llegará al Inbox del launcher.</div></div>';return}
+  const labels={info:"Información",update:"Actualización",warning:"Aviso importante",maintenance:"Mantenimiento"};
+  root.innerHTML=items.map(item=>`<article class="announcement-item"><div><div class="announcement-meta"><span class="announcement-type">${esc(labels[item.type]||item.type||"Anuncio")}</span><span>Publicado · ${esc(fmt(item.created_at))}</span><span>ID · ${esc(String(item.id||"").slice(0,8))}</span></div><h4>${esc(item.title)}</h4><p>${esc(item.message)}</p></div><button class="btn danger announcement-delete" type="button" data-delete-announcement="${esc(item.id)}">Eliminar</button></article>`).join("");
+ }catch(err){root.innerHTML=`<div class="empty"><div><b>No se pudieron cargar los anuncios</b>${esc(err.message)}</div></div>`}
+ finally{announcementsLoading=false}
+}
+$("announcementForm")?.addEventListener("submit",async event=>{
+ event.preventDefault();
+ const button=$("publishAnnouncementBtn");
+ const status=$("announcementFormStatus");
+ const title=$("announcementTitle").value.trim();
+ const message=$("announcementMessage").value.trim();
+ const type=$("announcementType").value;
+ if(!title||!message){showToast("Completa el título y el mensaje.");return}
+ button.disabled=true;button.textContent="Publicando…";status.textContent="Enviando anuncio…";
+ try{
+  await api("/api/announcements",{method:"POST",body:JSON.stringify({action:"create",title,message,type})});
+  $("announcementForm").reset();status.textContent="Anuncio publicado correctamente.";
+  showToast("Anuncio publicado. Llegará al abrir FVREVER Client ✦");
+  await loadAnnouncements();
+ }catch(err){status.textContent="No se pudo publicar.";showToast("Error al publicar: "+err.message)}
+ finally{button.disabled=false;button.textContent="✦ Publicar anuncio"}
+});
+$("refreshAnnouncementsBtn")?.addEventListener("click",()=>loadAnnouncements());
+$("announcementList")?.addEventListener("click",async event=>{
+ const button=event.target.closest("[data-delete-announcement]");
+ if(!button)return;
+ const id=button.dataset.deleteAnnouncement;
+ if(!id||!confirm("¿Eliminar definitivamente este anuncio? También desaparecerá de las bandejas de entrada de todos los launchers."))return;
+ button.disabled=true;button.textContent="Eliminando…";
+ try{
+  await api("/api/announcements?id="+encodeURIComponent(id),{method:"DELETE"});
+  showToast("Anuncio eliminado definitivamente.");
+  await loadAnnouncements();
+ }catch(err){button.disabled=false;button.textContent="Eliminar";showToast("No se pudo eliminar: "+err.message)}
+});
+
 $("resetStatsBtn")?.addEventListener("click",()=> $("resetModal").classList.remove("hidden"));
 $("cancelResetBtn")?.addEventListener("click",()=> $("resetModal").classList.add("hidden"));
 $("resetModal")?.addEventListener("click",e=>{if(e.target===$("resetModal"))$("resetModal").classList.add("hidden")});
